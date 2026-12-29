@@ -24,12 +24,13 @@
 
   header{background:#fff;box-shadow:0 2px 14px rgba(40,90,140,.08)}
   header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding-block:14px}
-  .brand{font-weight:900;color:var(--blue);font-size:1.15rem}
+  .brand{font-weight:900;color:var(--blue);font-size:1.15rem;text-decoration:none}
+  .brand:hover{color:var(--orange)}
   nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:.93rem}
   nav a{text-decoration:none}
   nav a:hover{color:var(--orange)}
 
-  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,6vw,72px) 0;margin-bottom:28px}
+  .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,6vw,72px) 0;margin-bottom:28px}
   h1{margin:0;color:var(--blue);font-weight:900;font-size:clamp(2.3rem,5.2vw,3.8rem);text-transform:uppercase}
   .role{margin:14px 0 18px;color:var(--orange);font-weight:800;font-size:clamp(1.15rem,2.4vw,1.75rem);text-transform:uppercase}
   blockquote{margin:0;border-left:3px solid var(--blue);padding-left:22px;font-size:1.1rem;color:#55555e;max-width:34em}
@@ -38,9 +39,25 @@
     font-size:.9rem;text-decoration:none;padding:13px 34px;border-radius:999px}
   .btn:hover{filter:brightness(1.07)}
 
-  .portrait{position:relative;max-width:440px;width:100%;justify-self:center;align-self:end}
+  .portrait{position:relative;max-width:528px;width:120%;justify-self:end;margin-right:calc(-1 * clamp(20px,4vw,48px));align-self:end}
   .portrait img{display:block;position:relative;width:100%;height:auto}
   .portrait svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+  @keyframes heroPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+  .portrait img{animation:heroPop .6s cubic-bezier(.34,1.56,.64,1) .2s both}
+  .portrait svg.back{animation:heroPop .6s cubic-bezier(.34,1.56,.64,1) .7s both}
+  @keyframes starPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+  .portrait svg.front path{transform-box:fill-box;transform-origin:center}
+  .portrait svg.front path:not(:last-of-type){opacity:0;animation:starPop .5s cubic-bezier(.34,1.56,.64,1) both}
+  .portrait svg.front path:nth-of-type(1){animation-delay:1.2s}
+  .portrait svg.front path:nth-of-type(2){animation-delay:1.3s}
+  .portrait svg.front path:nth-of-type(3){animation-delay:1.4s}
+  .portrait svg.front path:nth-of-type(4){animation-delay:1.5s}
+  .portrait svg.front path:nth-of-type(5){animation-delay:1.6s}
+  .portrait svg.front path:nth-of-type(6){animation-delay:1.7s}
+  .portrait svg.front path:nth-of-type(7){animation-delay:1.8s}
+  .portrait svg.front path:nth-of-type(8){animation-delay:1.9s}
+  .portrait svg.front path:nth-of-type(9){animation-delay:2s}
+  .portrait svg.front path:last-of-type{stroke-dasharray:2000;stroke-dashoffset:2000}
 
   .facts{display:grid;grid-template-columns:1fr;gap:14px;border:1px solid var(--blue);border-radius:30px;padding:12px}
   .card{background:#fff;border:1px solid #e0eef9;border-radius:22px;padding:20px 24px}
@@ -59,9 +76,22 @@
   #zoom button{font:inherit;font-weight:700;padding:8px 22px;border:0;border-radius:999px;background:var(--orange);color:#fff;cursor:pointer}
   @media (max-width:640px){.certs{grid-template-columns:1fr}}
 
-  .belief{text-align:center;padding-block:clamp(40px,7vw,76px)}
-  .belief p{margin:0 auto;max-width:24em;font-weight:700;font-size:clamp(1.2rem,2.8vw,1.75rem);line-height:1.45;text-wrap:balance}
+  .belief{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,22px);aspect-ratio:1500/1001;margin-top:clamp(18px,4vw,44px);padding:clamp(24px,5vw,56px) clamp(22px,5vw,52px);border-radius:34px;position:relative;overflow:hidden;background:#241338}
+  .belief.reveal{opacity:1;transform:none;transition:none}
+  .belief::before{content:"";position:absolute;inset:0;background:url("belief-bg.webp") center/cover;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);opacity:0;transform:scale(1.08);transition:opacity 1.5s ease,transform 1.8s cubic-bezier(.16,.84,.44,1);z-index:0}
+  .belief.reveal.in::before{opacity:1;transform:none}
+  .belief::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(36,19,56,.32),rgba(46,26,71,.44));z-index:1}
+  .belief p{margin:0 auto;max-width:24em;font-weight:700;font-size:clamp(1.2rem,2.8vw,1.75rem);line-height:1.45;text-wrap:balance;position:relative;z-index:2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5);opacity:0;transform:translateY(30px);transition:opacity .9s ease .3s,transform 1.1s cubic-bezier(.16,.84,.44,1) .3s}
+  .belief.reveal.in p,.belief.reveal.in .belief-div{opacity:1;transform:none}
+  .belief-div{display:flex;align-items:center;justify-content:center;gap:16px;width:min(380px,72%);position:relative;z-index:2;opacity:0;transition:opacity .7s ease .4s}
+  .belief-div .l{height:2px;flex:1;background:rgba(255,255,255,.65);border-radius:2px;transform:scaleX(0);transition:transform .8s cubic-bezier(.22,.7,.2,1) .55s}
+  .belief-div .l:first-child{transform-origin:right}
+  .belief-div .l:last-child{transform-origin:left}
+  .belief.reveal.in .belief-div .l{transform:scaleX(1)}
+  .belief-div .cap{width:48px;height:auto;flex:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4));transform:scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1) .72s}
+  .belief.reveal.in .belief-div .cap{transform:scale(1)}
   .belief span{color:var(--orange)}
+  .belief p span{background:none;-webkit-text-fill-color:#F6C93B;color:#F6C93B}
 
   .reviews{background:var(--cream);border-radius:34px;padding:clamp(24px,4.5vw,48px)}
   .reviews h2{margin:0 0 20px;color:var(--brown);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.5rem)}
@@ -117,6 +147,9 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{transform:none;transition:opacity .7s ease}}
+  .ri{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .in .ri{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.ri{transform:none;transition:opacity .6s ease}}
   @media (max-width:760px){.photos{column-count:2}}
   @media (max-width:480px){.photos{column-count:1}}
 
@@ -150,7 +183,7 @@
 
   @media (max-width:760px){
     .hero{grid-template-columns:1fr}
-    .portrait{max-width:340px}
+    .portrait{max-width:408px;width:100%;justify-self:center;margin-right:0}
     .facts{grid-template-columns:1fr}
   }
 </style>
@@ -199,6 +232,8 @@
   .hero{background:linear-gradient(101deg,#FFF5E6 0%,#FDE4D6 57%,transparent 57.15%),linear-gradient(160deg,#FF9A4D 0%,#F9513D 45%,#A8357F 100%)}
   h1,.gallery h2,.contact h2,.courses h1{background:linear-gradient(120deg,#2E1A47 30%,#6b3a86);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%}
   .gallery h2{margin-inline:auto}
+  .hero{zoom:.8;max-width:1295px;width:calc(100% - 2.5 * clamp(18px,4vw,32px))}
+  @media (min-width:761px){.portrait{max-width:465px;margin-right:0}}
   .role,.belief span,.gallery h2 span,.reviews h2 span,.courses h1 span,.price{background:var(--hot);-webkit-background-clip:text;background-clip:text;color:transparent}
   .role{width:fit-content;max-width:100%}
   .btn,nav a.pill,#zoom button{background:var(--hot)}
@@ -207,7 +242,8 @@
   .tags li{background:linear-gradient(135deg,#FFD66B,#FBA538)}
 
   /* ba nút chính dưới phần giới thiệu */
-  .jump{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,24px);margin-bottom:42px}
+  .jump{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2.2vw,22px);margin-bottom:42px}
+  @media (max-width:640px){.jump{grid-template-columns:repeat(2,1fr)}}
   .jump a{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-width:0;
     padding:clamp(16px,3vw,30px) 8px clamp(14px,2.4vw,24px);text-decoration:none;text-align:center;color:#fff;font-weight:800;
     font-size:clamp(.82rem,2vw,1.25rem);line-height:1.35;text-shadow:0 1px 6px rgba(46,26,71,.45);
@@ -219,6 +255,7 @@
   .j1{background:radial-gradient(120% 80% at 50% 22%,#FF8E6E 0%,#F9513D 45%,#B42A45 100%)}
   .j2{background:radial-gradient(120% 80% at 50% 22%,#8A5FC0 0%,#553080 48%,#2E1A47 100%)}
   .j3{background:radial-gradient(120% 80% at 50% 22%,#FFC94D 0%,#EE9712 50%,#A85C08 100%)}
+  .j4{background:radial-gradient(120% 80% at 50% 22%,#FF9EC4 0%,#D4386C 48%,#7E1E48 100%)}
 
   @media (max-width:760px){
     .hero{background:linear-gradient(180deg,#FFF5E6,#FDE4D6)}
@@ -250,7 +287,7 @@
 
 <header>
   <div class="wrap">
-    <span class="brand">Mr. Anh Khôi</span>
+    <a class="brand" href="#top">Mr. Anh Khôi</a>
     <nav aria-label="Các phần">
       <a href="#ho-so">Hồ sơ</a>
       <a href="#gallery">Video</a>
@@ -278,13 +315,13 @@
       <img src="photo.webp" width="900" height="1080" alt="Mr. Anh Khôi">
       <svg class="front" viewBox="0 0 964 1157" aria-hidden="true">
         <path d="M830 422 Q835.76 463.28 859.76 470 Q835.76 476.72 830 518 Q824.24 476.72 800.24 470 Q824.24 463.28 830 422Z"/><path d="M780 418 Q782.4 435.2 792.4 438 Q782.4 440.8 780 458 Q777.6 440.8 767.6 438 Q777.6 435.2 780 418Z"/><path d="M772 477 Q775.36 501.08 789.36 505 Q775.36 508.92 772 533 Q768.64 508.92 754.64 505 Q768.64 501.08 772 477Z"/><path d="M78 883 Q86.64 944.92 122.64 955 Q86.64 965.08 78 1027 Q69.36 965.08 33.36 955 Q69.36 944.92 78 883Z"/><path d="M138 889 Q141.12 911.36 154.12 915 Q141.12 918.64 138 941 Q134.88 918.64 121.88 915 Q134.88 911.36 138 889Z"/><path d="M152 950 Q156.8 984.4 176.8 990 Q156.8 995.6 152 1030 Q147.2 995.6 127.2 990 Q147.2 984.4 152 950Z"/><path d="M640 846 Q644.08 875.24 661.08 880 Q644.08 884.76 640 914 Q635.92 884.76 618.92 880 Q635.92 875.24 640 846Z"/><path d="M605 846 Q606.68 858.04 613.68 860 Q606.68 861.96 605 874 Q603.32 861.96 596.32 860 Q603.32 858.04 605 846Z"/><path d="M600 880 Q602.4 897.2 612.4 900 Q602.4 902.8 600 920 Q597.6 902.8 587.6 900 Q597.6 897.2 600 880Z"/>
-        <path d="M430 1000 C640 990 860 915 930 835 C965 795 945 775 900 778 M575 1005 C720 985 860 930 950 855"/>
+        <path transform="translate(-28 0)" d="M430 1000 C640 990 860 915 930 835 C965 795 945 775 900 778 M575 1005 C720 985 860 930 950 855"/>
       </svg>
     </div>
   </section>
 
-  <div class="wrap jump reveal" role="navigation" aria-label="Đi nhanh">
-    <a class="j1" href="#ho-so">
+  <div class="wrap jump stagger" role="navigation" aria-label="Đi nhanh">
+    <a class="j1 ri" href="#ho-so">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><linearGradient id="g1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFD3C4"/></linearGradient>
         <linearGradient id="g1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC1D0"/><stop offset="1" stop-color="#FF9C82"/></linearGradient></defs>
@@ -295,7 +332,23 @@
       </svg>
       <span>Kinh nghiệm &amp; Học vấn</span>
     </a>
-    <a class="j2" href="#gallery">
+    <a class="j4 ri" href="#khoa-hoc">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="g4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFD9E8"/></linearGradient></defs>
+        <rect x="26" y="22" width="58" height="78" rx="11" fill="url(#g4a)"/>
+        <path d="M26 36 H16 M26 50 H16 M26 64 H16 M26 78 H16 M26 92 H16" stroke="#FBBD38" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M38 42 H74 M38 56 H74 M38 70 H62" stroke="#D4386C" stroke-width="4.5" stroke-linecap="round" opacity=".5"/>
+        <g transform="rotate(-42 80 74)">
+          <rect x="72" y="44" width="16" height="60" rx="8" fill="#fff" stroke="#2E1A47" stroke-width="2.6"/>
+          <rect x="72" y="44" width="16" height="15" rx="7.5" fill="#2E1A47"/>
+          <rect x="78.5" y="47" width="3.5" height="11" rx="1.7" fill="#FBBD38"/>
+          <rect x="72" y="70" width="16" height="6" fill="#F9513D"/>
+          <path d="M72 104 L80 118 L88 104 Z" fill="#FBBD38" stroke="#2E1A47" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <span>Khóa học</span>
+    </a>
+    <a class="j2 ri" href="#gallery">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><linearGradient id="g2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D6FF"/><stop offset=".45" stop-color="#C79BF2"/><stop offset="1" stop-color="#9B66DA"/></linearGradient></defs>
         <rect x="26" y="14" width="68" height="40" rx="14" fill="#DCC8F7" opacity=".75"/>
@@ -305,7 +358,7 @@
       </svg>
       <span>Thư viện</span>
     </a>
-    <a class="j3" href="#danh-gia">
+    <a class="j3 ri" href="#danh-gia">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CF"/><stop offset="1" stop-color="#FFD24A"/></linearGradient></defs>
         <rect x="24" y="12" width="72" height="44" rx="20" fill="#FFE79A" opacity=".75"/>
@@ -316,13 +369,13 @@
     </a>
   </div>
 
-  <section class="wrap reveal" id="ho-so">
+  <section class="wrap stagger" id="ho-so">
     <div class="facts">
-      <div class="card">
+      <div class="card ri">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="14" height="17" rx="2"/><path d="M8 3v3M14 3v3M8 11h6M8 15h4"/></svg>Kinh nghiệm</h2>
         <ul><li><b>Gần 5 năm kinh nghiệm</b> dạy tiếng Anh cho mọi đối tượng (kids, teens, giao tiếp cho người lớn)</li></ul>
       </div>
-      <div class="card">
+      <div class="card ri">
         <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg>Học vấn</h2>
         <ul>
           <li><b>IELTS 7.5 Overall</b> (Academic, 06/2026)</li>
@@ -340,11 +393,21 @@
 
   <section class="wrap belief reveal">
     <p>Mọi thứ đều có thể đạt được nếu làm <span>đúng cách</span> và <span>đều đặn</span>.</p>
+    <div class="belief-div" aria-hidden="true">
+      <span class="l"></span>
+      <svg class="cap" viewBox="0 0 64 46" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 6 L62 17 L32 28 L2 17 Z"/>
+        <path d="M17 22.5 L32 28 L47 22.5 L47 31 C47 35.4 40.3 39 32 39 C23.7 39 17 35.4 17 31 Z"/>
+        <path d="M62 17 L62 32" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        <circle cx="62" cy="34.6" r="2.6"/>
+      </svg>
+      <span class="l"></span>
+    </div>
   </section>
 
-  <section class="wrap gallery reveal" id="gallery">
-    <h2>Teacher's <span>Gallery</span></h2>
-    <div class="gc">
+  <section class="wrap gallery stagger" id="gallery">
+    <h2 class="ri">Teacher's <span>Gallery</span></h2>
+    <div class="gc ri">
       <div class="gc-viewport">
         <div class="gc-track">
           <figure class="gc-card"><video width="720" height="1280" controls playsinline preload="none" poster="video/teacher-video-1.jpg" src="video/teacher-video-1.mp4" aria-label="Video: Overconsumption, tiêu dùng quá mức"></video><figcaption>Overconsumption · Tiêu dùng quá mức</figcaption></figure>
@@ -365,17 +428,17 @@
     </div>
   </section>
 
-  <section class="wrap reveal" id="danh-gia">
+  <section class="wrap stagger" id="danh-gia">
     <div class="reviews">
-      <h2>Review về <span>Mr. Khôi</span></h2>
-      <ul class="tags">
+      <h2 class="ri">Review về <span>Mr. Khôi</span></h2>
+      <ul class="tags ri">
         <li>Tận tình, nhiệt huyết</li>
         <li>Giáo án dễ hiểu</li>
         <li>Lớp học vui</li>
         <li>Cải thiện nghe và nói</li>
       </ul>
-      <p class="note">Tóm ý 7 đánh giá 5 sao trên Google Maps (không phải nguyên văn). Tên học viên đã viết tắt.</p>
-      <ul class="list">
+      <p class="note ri">Tóm ý 7 đánh giá 5 sao trên Google Maps (không phải nguyên văn). Tên học viên đã viết tắt.</p>
+      <ul class="list ri">
         <li><div class="who"><b>Tú P.</b><span class="stars" aria-label="5 trên 5 sao">★★★★★</span><small>Khóa A1</small></div><p>Được nói nhiều hơn trong giờ học nên giao tiếp tiến bộ rõ; khuyên mọi người tìm hiểu trung tâm.</p></li>
         <li><div class="who"><b>Uyên H.</b><span class="stars" aria-label="5 trên 5 sao">★★★★★</span></div><p>Thầy giảng dễ hiểu và nhiệt tình, lớp thân thiện, không áp lực. Bạn ấy tự tin giao tiếp hơn, phát âm tốt lên.</p></li>
         <li><div class="who"><b>Vy</b><span class="stars" aria-label="5 trên 5 sao">★★★★★</span><small>Khóa A0</small></div><p>Trải nghiệm học vui, môi trường tốt. Thầy dạy tận tâm, bài dễ hiểu, hợp với cả sinh viên lẫn người đi làm.</p></li>
@@ -384,11 +447,11 @@
         <li><div class="who"><b>Trang P.</b><span class="stars" aria-label="5 trên 5 sao">★★★★★</span><small>Khóa A2</small></div><p>Thầy tận tình, đầy nhiệt huyết, giáo án dễ hiểu; môi trường trung tâm rất tốt.</p></li>
         <li><div class="who"><b>Loan H.</b><span class="stars" aria-label="5 trên 5 sao">★★★★★</span><small>Khóa A1</small></div><p>Tiến bộ nhiều nhờ không khí lớp vui, đi học không chán. Thầy hỗ trợ hết mình, đáng điểm 10.</p></li>
       </ul>
-      <div class="maps">
+      <div class="maps ri">
         <a class="more" href="https://www.google.com/maps?cid=17264478568829409178" target="_blank" rel="noopener">Xem trên Google Maps: cơ sở Thạnh Mỹ Tây ↗</a>
         <a class="more" href="https://www.google.com/maps?cid=13859937632515005642" target="_blank" rel="noopener">Cơ sở Quận 10 ↗</a>
       </div>
-      <div class="write">
+      <div class="write ri">
         <h3>Bạn từng học với thầy Khôi?</h3>
         <p class="hint">Viết vài dòng cảm nhận rồi bấm nút bên dưới để sao chép và gửi cho thầy qua Zalo (có thể đính kèm ảnh trong Zalo).</p>
         <div class="wform">
@@ -415,12 +478,12 @@
     </div>
   </section>
 
-  <section class="wrap contact reveal" id="lien-he">
-    <h2>Liên hệ</h2>
+  <section class="wrap contact stagger" id="lien-he">
+    <h2 class="ri">Liên hệ</h2>
     <div class="rows">
-      <a class="slot" href="https://zalo.me/0902547721" target="_blank" rel="noopener"><b>Điện thoại / Zalo</b><span>0902 547 721</span></a>
-      <a class="slot" href="mailto:anhkhoi.work@gmail.com"><b>Email</b><span>anhkhoi.work@gmail.com</span></a>
-      <a class="slot" href="https://www.facebook.com/reading.with.pdak" target="_blank" rel="noopener"><b>Facebook</b><span>facebook.com/reading.with.pdak</span></a>
+      <a class="slot ri" href="https://zalo.me/0902547721" target="_blank" rel="noopener"><b>Điện thoại / Zalo</b><span>0902 547 721</span></a>
+      <a class="slot ri" href="mailto:anhkhoi.work@gmail.com"><b>Email</b><span>anhkhoi.work@gmail.com</span></a>
+      <a class="slot ri" href="https://www.facebook.com/reading.with.pdak" target="_blank" rel="noopener"><b>Facebook</b><span>facebook.com/reading.with.pdak</span></a>
     </div>
   </section>
 </main>
@@ -431,8 +494,8 @@
     <h1>Các <span>khóa học</span></h1>
     <p>Chọn khóa phù hợp với bạn, hoặc nhắn thầy để được tư vấn.</p>
     <h2 class="ccat">Giao tiếp</h2>
-    <div class="grid reveal">
-      <article class="course">
+    <div class="grid stagger">
+      <article class="course ri">
         <h2>Lớp trong tuần</h2>
         <dl>
           <dt>Số buổi</dt><dd>36 buổi (90 phút/buổi, khoảng 3 tháng)</dd>
@@ -442,7 +505,7 @@
         <p class="price">3.800.000đ / khóa</p>
         <a class="btn" href="https://zalo.me/0902547721" target="_blank" rel="noopener">Hỏi thầy qua Zalo</a>
       </article>
-      <article class="course">
+      <article class="course ri">
         <h2>Lớp cuối tuần</h2>
         <dl>
           <dt>Số buổi</dt><dd>24 buổi (150 phút/buổi)</dd>
@@ -455,8 +518,8 @@
     </div>
 
     <h2 class="ccat">Luyện thi IELTS</h2>
-    <div class="grid reveal">
-      <article class="course">
+    <div class="grid stagger">
+      <article class="course ri">
         <h2>Đang cập nhật</h2>
         <p class="cnote">Thông tin lớp luyện thi IELTS sẽ được cập nhật sớm. Bạn có thể nhắn thầy để được tư vấn lộ trình trước.</p>
         <a class="btn" href="https://zalo.me/0902547721" target="_blank" rel="noopener">Hỏi thầy qua Zalo</a>
@@ -474,7 +537,7 @@
     var h=location.hash, on=h==='#khoa-hoc';
     courses.hidden=!on; cv.hidden=on;
     if(on){ document.querySelectorAll('video').forEach(function(v){v.pause();}); window.scrollTo(0,0); }
-    else if(h){ var t=document.getElementById(h.slice(1)); if(t) t.scrollIntoView(); }
+    else { var t=h&&document.getElementById(h.slice(1)); if(t) t.scrollIntoView(); else window.scrollTo(0,0); }
   }
   window.addEventListener('hashchange',show); show();
 })();
@@ -489,9 +552,9 @@
   d.addEventListener('click',function(e){ if(e.target!==img) d.close(); });
 })();
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  var els=[].slice.call(document.querySelectorAll('.reveal,.stagger'));
   if(!els.length) return;
-  function show(e){ e.classList.add('in'); }
+  function show(e){ e.classList.add('in'); var it=e.querySelectorAll('.ri'); for(var i=0;i<it.length;i++){ (function(el,d){ el.style.transitionDelay=d+'s'; setTimeout(function(){ el.style.transitionDelay=''; }, d*1000+900); })(it[i], i*0.11); } }
   function stagger(){ els.forEach(function(e,i){ setTimeout(function(){ show(e); }, 1000*i); }); }
   var io=('IntersectionObserver' in window) ? new IntersectionObserver(function(ents){
     ents.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
@@ -586,6 +649,14 @@
   track.querySelectorAll('img').forEach(function(im){ if(!im.complete) im.addEventListener('load',layout); });
   function init(){ layout(); restart(); }
   if(document.readyState==='complete') setTimeout(init,50); else window.addEventListener('load',init);
+})();
+(function(){
+  var sw=document.querySelector('.portrait svg.front path:last-of-type');
+  if(!sw||!sw.getTotalLength){ if(sw){ sw.style.strokeDasharray='none'; } return; }
+  var len=sw.getTotalLength();
+  sw.style.strokeDasharray=len+''; sw.style.strokeDashoffset=len+'';
+  sw.style.transition='stroke-dashoffset 1.25s ease';
+  setTimeout(function(){ sw.style.strokeDashoffset='0'; }, 2300);
 })();
 </script>
 </body>
