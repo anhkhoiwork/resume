@@ -250,6 +250,17 @@
     border:2px solid var(--ink);border-radius:clamp(20px,3vw,32px);box-shadow:0 6px 0 var(--ink);
     transition:transform .12s ease,box-shadow .12s ease}
   .jump a:hover{transform:translateY(3px);box-shadow:0 3px 0 var(--ink)}
+  @keyframes jumpUp{0%{opacity:0;transform:translateY(70px) scale(.7)}50%{opacity:1;transform:translateY(-26px) scale(1.06)}70%{transform:translateY(6px) scale(.98)}86%{transform:translateY(-8px) scale(1.01)}100%{opacity:1;transform:none}}
+  @keyframes jumpSoft{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+  .jump a.ri{opacity:0;transform:translateY(46px)}
+  .jump.pop a.ri{opacity:1;transform:none}
+  .jump.pop a.ri:hover{transform:translateY(3px)}
+  .jump.pop a.ri{animation:jumpUp .9s cubic-bezier(.3,.7,.4,1) backwards}
+  .jump.pop a.ri:nth-child(1){animation-delay:.1s}
+  .jump.pop a.ri:nth-child(2){animation-delay:.3s}
+  .jump.pop a.ri:nth-child(3){animation-delay:.5s}
+  .jump.pop a.ri:nth-child(4){animation-delay:.7s}
+  @media (prefers-reduced-motion:reduce){.jump.pop a.ri{animation-name:jumpSoft;animation-duration:.5s}}
   .jump a span{flex:1;display:flex;align-items:center;text-wrap:balance}
   .jump svg{width:min(132px,88%);height:auto;filter:drop-shadow(0 10px 12px rgba(30,10,45,.35))}
   .j1{background:radial-gradient(120% 80% at 50% 22%,#FF8E6E 0%,#F9513D 45%,#B42A45 100%)}
@@ -281,6 +292,12 @@
   .gc-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
   .gc-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#d6c4ae;cursor:pointer;transition:width .3s,background .3s}
   .gc-dots button.on{background:var(--orange);width:24px;border-radius:5px}
+
+  /* phóng to toàn trang 20% trên màn hình rộng */
+  @media (min-width:1000px){body{zoom:1.2}}
+
+  /* khối niềm tin: tràn hết chiều ngang, ảnh nền cắt 20% trên và dưới */
+  .belief{max-width:none;width:100%;border-radius:0;aspect-ratio:1500/601}
 </style>
 </head>
 <body>
@@ -502,7 +519,7 @@
           <dt>Lịch học</dt><dd>Chiều Thứ 2 · 4 · 6 (17h30 – 19h00)</dd>
           <dt>Hình thức</dt><dd>Online hoặc Offline</dd>
         </dl>
-        <p class="price">3.800.000đ / khóa</p>
+        <p class="price">3.690.000đ / khóa</p>
         <a class="btn" href="https://zalo.me/0902547721" target="_blank" rel="noopener">Hỏi thầy qua Zalo</a>
       </article>
       <article class="course ri">
@@ -512,7 +529,7 @@
           <dt>Lịch học</dt><dd>Sáng Thứ 7 &amp; Chủ nhật (8h30 – 11h00)</dd>
           <dt>Hình thức</dt><dd>Online hoặc Offline</dd>
         </dl>
-        <p class="price">3.800.000đ / khóa</p>
+        <p class="price">3.690.000đ / khóa</p>
         <a class="btn" href="https://zalo.me/0902547721" target="_blank" rel="noopener">Hỏi thầy qua Zalo</a>
       </article>
     </div>
@@ -649,6 +666,14 @@
   track.querySelectorAll('img').forEach(function(im){ if(!im.complete) im.addEventListener('load',layout); });
   function init(){ layout(); restart(); }
   if(document.readyState==='complete') setTimeout(init,50); else window.addEventListener('load',init);
+})();
+(function(){
+  var j=document.querySelector('.jump'); if(!j) return;
+  function go(){ setTimeout(function(){ j.classList.add('pop'); }, 500); }
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ o.disconnect(); go(); } },{threshold:.25});
+    o.observe(j);
+  } else go();
 })();
 (function(){
   var sw=document.querySelector('.portrait svg.front path:last-of-type');
